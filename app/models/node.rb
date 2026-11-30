@@ -193,32 +193,45 @@ class Node < ApplicationRecord
     content = input
     scope = user_id ? Node.where(user_id: user_id) : Node.all
 
-    input.scan(LINK_REGEX).each do |text, short_id|
-      next if short_id.starts_with?('http')
+    link_matches = input.scan(LINK_REGEX).reject { |_, short_id| short_id.starts_with?('http') }
+    if link_matches.any?
+      link_ids = link_matches.map { |_, short_id| short_id.chomp('!') }.uniq
+      linked_by_short_id = scope.where(short_id: link_ids)
+                                .pluck(:short_id, :slug, :is_private)
+                                .each_with_object({}) { |(sid, slug, priv), h| h[sid] = [slug, priv] }
 
-      matched_url = short_id.chomp('!')
-      linked_node = scope.find_by(short_id: matched_url)
+      link_matches.each do |text, short_id|
+        linked = linked_by_short_id[short_id.chomp('!')]
 
-      if !linked_node || linked_node.is_private
-        content = content.gsub("[#{text}](#{short_id})", text)
-      else
-        content = content.gsub("](#{short_id})", "](/#{linked_node.slug})")
+        if !linked || linked[1]
+          content = content.gsub("[#{text}](#{short_id})", text)
+        else
+          content = content.gsub("](#{short_id})", "](/#{linked[0]})")
+        end
       end
     end
 
     input = content
 
-    input.scan(INCLUDE_REGEX).each do |text, short_id|
-      node = scope.find_by(short_id: short_id)
-      if !node || visited.include?(node.id)
-        content = content.gsub("{#{text}}(#{short_id})", "")
-      else
-        expanded = Node.to_export(
-          node.content_without_title,
-          user_id: user_id || node.user_id,
-          visited: visited + [node.id]
-        )
-        content = content.gsub("{#{text}}(#{short_id})") { expanded }
+    include_matches = input.scan(INCLUDE_REGEX)
+    if include_matches.any?
+      include_ids = include_matches.map { |_, short_id| short_id }.uniq
+      included_by_short_id = scope.where(short_id: include_ids)
+                                  .select(:id, :short_id, :user_id, :content)
+                                  .index_by(&:short_id)
+
+      include_matches.each do |text, short_id|
+        node = included_by_short_id[short_id]
+        if !node || visited.include?(node.id)
+          content = content.gsub("{#{text}}(#{short_id})", "")
+        else
+          expanded = Node.to_export(
+            node.content_without_title,
+            user_id: user_id || node.user_id,
+            visited: visited + [node.id]
+          )
+          content = content.gsub("{#{text}}(#{short_id})") { expanded }
+        end
       end
     end
 

@@ -79,5 +79,27 @@ RSpec.describe Node, type: :model do
       expect(Node.to_export("")).to eq("")
       expect(Node.to_export(nil)).to eq("")
     end
+
+    it 'resolves many links in a single batched query' do
+      pub_a = user.nodes.create!(content: "# Alpha\n\nA", is_private: false)
+      pub_b = user.nodes.create!(content: "# Beta\n\nB", is_private: false)
+      priv = user.nodes.create!(content: "# Secret\n\nS", is_private: true)
+      hub = user.nodes.create!(
+        content: "# Hub\n\n[a](#{pub_a.short_id}) [b](#{pub_b.short_id}!) [s](#{priv.short_id}) [ext](https://example.com)",
+        is_private: false
+      )
+
+      queries = []
+      callback = ->(_name, _start, _finish, _id, payload) do
+        queries << payload[:sql] if payload[:sql] =~ /\ASELECT/i && payload[:name] != 'SCHEMA'
+      end
+
+      exported = ActiveSupport::Notifications.subscribed(callback, 'sql.active_record') do
+        hub.to_export
+      end
+
+      expect(exported).to include("[a](/#{pub_a.slug})", "[b](/#{pub_b.slug})", " s ", "[ext](https://example.com)")
+      expect(queries.size).to eq(1)
+    end
   end
 end
