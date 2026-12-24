@@ -15,7 +15,9 @@ RSpec.describe "Captures", type: :request do
     %w[CAPTURE_SECRET CAPTURE_USER_ID].each { |k| original.key?(k) ? ENV[k] = original[k] : ENV.delete(k) }
   end
 
-  before do
+  before do |example|
+    next if example.metadata[:real_processor]
+
     allow(CaptureProcessor).to receive(:new).and_return(processor)
     allow(processor).to receive(:process).and_return(result)
   end
@@ -61,5 +63,21 @@ RSpec.describe "Captures", type: :request do
 
     expect(processor).to have_received(:process).once
     expect(JSON.parse(response.body)).to include('duplicate' => true)
+  end
+
+  it "errors rather than losing the memo when the inbox is down" do
+    allow(processor).to receive(:process).and_raise(TreedoInbox::Error, "treedo inbox 503")
+
+    # Production turns this into a 500, which makes the phone app redeliver.
+    expect { post_capture(transcription: "task buy batteries") }.to raise_error(TreedoInbox::Error)
+  end
+
+  it "writes a journal memo end to end", :real_processor do
+    post_capture(transcription: "journal walked the dog", recordedAt: "1792186850159", client: "ring")
+
+    expect(response).to have_http_status(:ok)
+    expect(JSON.parse(response.body)).to eq('ok' => true, 'journal' => 'walked the dog', 'tasks' => [])
+    node = user.nodes.find_by!(name: Time.at(1792186850).in_time_zone(DailyJournal::TIME_ZONE).strftime('%a %b %d %Y'))
+    expect(node.content).to match(/ (AM|PM) 🎤: walked the dog\n\z/)
   end
 end

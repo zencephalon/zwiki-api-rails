@@ -29,6 +29,28 @@ RSpec.describe "Agent", type: :request do
       expect(JSON.parse(response.body)['answer']).to eq("Ducks have waterproof feathers.")
     end
 
+    it "runs the tool loop from a JSON body and returns the full result" do
+      user.nodes.create!(content: "# Ducks\n\nWaterproof feathers.")
+      usage = Struct.new(:input_tokens, :output_tokens).new(10, 20)
+      tool = double(type: :tool_use, id: "toolu_1", name: "search_nodes", input: { query: "ducks" })
+      messages = double
+      allow(messages).to receive(:create).and_return(
+        double(content: [tool], stop_reason: :tool_use, usage: usage),
+        double(content: [double(type: :text, text: "Waterproof.")], stop_reason: :end_turn, usage: usage)
+      )
+      allow(ZwikiAgent).to receive(:build_client).and_return(double(messages: messages))
+
+      post "/agent", params: { query: "ducks?" }, headers: { 'Authorization' => full_access }, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(JSON.parse(response.body)).to eq(
+        'answer' => 'Waterproof.',
+        'tool_calls' => [{ 'name' => 'search_nodes', 'input' => { 'query' => 'ducks' } }],
+        'nodes_touched' => [],
+        'usage' => { 'input_tokens' => 20, 'output_tokens' => 40 }
+      )
+    end
+
     it "requires a query" do
       post "/agent", params: { query: "  " }, headers: { 'Authorization' => full_access }
 
