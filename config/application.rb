@@ -21,11 +21,15 @@ Bundler.require(*Rails.groups)
 
 module ZwikiApi
   class Application < Rails::Application
-    config.load_defaults 8.0
+    config.load_defaults 8.1
 
     # This app predates required belongs_to, and nodes.user_id is nullable, so
     # existing rows without an owner must stay saveable.
     config.active_record.belongs_to_required_by_default = false
+
+    # Nothing here attaches files; this only silences a boot warning about the
+    # missing image_processing gem.
+    config.active_storage.variant_processor = :disabled
 
     # Configuration for the application, engines, and railties goes here.
     #
