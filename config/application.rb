@@ -21,8 +21,11 @@ Bundler.require(*Rails.groups)
 
 module ZwikiApi
   class Application < Rails::Application
-    # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 5.1
+    config.load_defaults 6.1
+
+    # This app predates required belongs_to, and nodes.user_id is nullable, so
+    # existing rows without an owner must stay saveable.
+    config.active_record.belongs_to_required_by_default = false
 
     # Configuration for the application, engines, and railties goes here.
     #
