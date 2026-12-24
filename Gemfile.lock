@@ -83,40 +83,41 @@ GEM
     acts-as-taggable-on (13.0.0)
       activerecord (>= 7.1, < 8.2)
       zeitwerk (>= 2.4, < 3.0)
-    anthropic (1.59.0)
-      cgi
-      connection_pool
-      standardwebhooks
+    anthropic (1.82.0)
+      base64 (~> 0.1)
+      connection_pool (>= 2, < 4)
+      opentelemetry-api (>= 1.2.4, < 2)
+      standardwebhooks (~> 1.0)
     base64 (0.3.0)
-    bcrypt (3.1.16)
+    bcrypt (3.1.22)
     bigdecimal (4.1.4)
     builder (3.3.0)
-    byebug (11.1.3)
+    byebug (13.0.0)
+      reline (>= 0.6.0)
     case_transform (0.2)
       activesupport
-    cgi (0.5.2)
     chronic (0.10.2)
     concurrent-ruby (1.3.8)
     connection_pool (3.0.3)
     crass (1.0.10)
     date (3.7.1)
     diff-lcs (1.6.2)
-    domain_name (0.5.20190701)
-      unf (>= 0.0.5, < 1.0.0)
+    domain_name (0.7.20261117)
     drb (2.3.2)
     erb (6.1.0)
     erubi (1.13.1)
-    factory_bot (6.2.0)
-      activesupport (>= 5.0.0)
-    factory_bot_rails (6.2.0)
-      factory_bot (~> 6.2.0)
-      railties (>= 5.0.0)
+    factory_bot (6.7.0)
+      activesupport (>= 7.0.0)
+    factory_bot_rails (6.5.1)
+      factory_bot (~> 6.5)
+      railties (>= 6.1.0)
     ffi (1.17.4)
-    github-markup (4.0.0)
+    github-markup (6.1.1)
+      rdoc (< 9)
     globalid (1.5.0)
       activesupport (>= 6.1)
     http-accept (1.7.0)
-    http-cookie (1.0.4)
+    http-cookie (1.1.6)
       domain_name (~> 0.5)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
@@ -126,13 +127,13 @@ GEM
       prism (>= 1.3.0)
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
-    json (2.5.1)
+    json (2.21.2)
     jsonapi-renderer (0.2.2)
     listen (3.10.1)
       logger
       rb-fsevent (~> 0.10, >= 0.10.3)
       rb-inotify (~> 0.9, >= 0.9.10)
-    logger (1.5.3)
+    logger (1.7.0)
     loofah (2.25.3)
       crass (~> 1.0.2)
       nokogiri (>= 1.19.5)
@@ -143,15 +144,15 @@ GEM
       net-pop
       net-smtp
     marcel (1.2.1)
-    mime-types (3.3.1)
-      mime-types-data (~> 3.2015)
-    mime-types-data (3.2021.0901)
+    mime-types (3.7.1)
+      logger
+      mime-types-data (~> 3.2025, >= 3.2025.0507)
+    mime-types-data (3.2026.1222)
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
-    mutex_m (0.3.0)
     net-imap (0.7.0)
       date
       net-protocol
@@ -166,11 +167,12 @@ GEM
     nokogiri (1.19.8)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
-    observer (0.1.2)
-    pg (1.6.3)
-    pg_search (2.3.5)
-      activerecord (>= 5.2)
-      activesupport (>= 5.2)
+    opentelemetry-api (1.12.0)
+      logger
+    pg (1.7.1)
+    pg_search (2.4.0)
+      activerecord (>= 8.0)
+      activesupport (>= 8.0)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
@@ -234,7 +236,7 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    redcarpet (3.5.1)
+    redcarpet (3.6.1)
     reline (0.8.0)
       io-console (~> 0.9)
     rest-client (2.1.0)
@@ -265,24 +267,22 @@ GEM
     spring-watcher-listen (2.1.0)
       listen (>= 2.7, < 4.0)
       spring (>= 4)
-    standardwebhooks (1.1.0)
+    standardwebhooks (1.4.2)
+      base64 (~> 0.3.0)
     thor (1.5.0)
     timeout (0.6.1)
     tsort (0.2.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
-    unf (0.1.4)
-      unf_ext
-    unf_ext (0.0.8)
     uri (1.1.4)
     useragent (0.16.11)
     websocket-driver (0.9.2)
       base64
       websocket-extensions (>= 0.2.0)
     websocket-extensions (0.3.0)
-    whenever (1.0.0)
+    whenever (1.1.4)
       chronic (>= 0.6.3)
-    words_counted (1.0.2)
+    words_counted (1.0.3)
     zeitwerk (2.8.3)
 
 PLATFORMS
@@ -293,19 +293,12 @@ DEPENDENCIES
   acts-as-taggable-on (~> 13.0)
   anthropic (~> 1.59)
   bcrypt (~> 3.1.7)
-  bigdecimal
   byebug
   chronic
   factory_bot_rails
   github-markup
-  json
+  json (~> 2.21)
   listen (~> 3.5)
-  logger (~> 1.5.3)
-  mutex_m
-  net-imap
-  net-pop
-  net-smtp
-  observer
   pg
   pg_search
   puma (~> 8.2)
@@ -314,7 +307,7 @@ DEPENDENCIES
   rails (~> 8.1.4)
   redcarpet
   rest-client
-  rspec-rails (>= 3.5.0)
+  rspec-rails (~> 8.1)
   short_id (= 0.0.2)
   spring
   spring-watcher-listen
