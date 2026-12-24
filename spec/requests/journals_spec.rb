@@ -37,7 +37,7 @@ RSpec.describe "Journal", type: :request do
     it "rejects blank text" do
       post "/journal/today", params: { text: "  " }, headers: auth
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
     it "accepts a full-access token" do

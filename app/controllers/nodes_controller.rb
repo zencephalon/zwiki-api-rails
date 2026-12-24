@@ -53,7 +53,7 @@ class NodesController < ApplicationController
       nodes: nodes.map { |node| NodeShortSerializer.new(node) }
     }
   rescue ZwikiAgent::Error => e
-    render json: { error: e.message }, status: :unprocessable_entity
+    render json: { error: e.message }, status: :unprocessable_content
   rescue Anthropic::Errors::APIStatusError => e
     Rails.logger.error("Summary upstream error #{e.status} #{e.message}")
     render json: { error: "Upstream model error" }, status: :bad_gateway
@@ -64,7 +64,7 @@ class NodesController < ApplicationController
     if @current_user.id == @node.user_id
       render json: @node
     else
-      render json: @node.errors, status: :unprocessable_entity
+      render json: @node.errors, status: :unprocessable_content
     end
   end
 
@@ -84,7 +84,7 @@ class NodesController < ApplicationController
     if @node.save
       render json: @node, status: :created, location: @node
     else
-      render json: @node.errors, status: :unprocessable_entity
+      render json: @node.errors, status: :unprocessable_content
     end
   end
 
@@ -97,7 +97,7 @@ class NodesController < ApplicationController
 
     @node.with_lock do
       if @node.version >= node_params[:version].to_i
-        render json: { server_version: @node.version, client_version: node_params[:version] }, status: :unprocessable_entity
+        render json: { server_version: @node.version, client_version: node_params[:version] }, status: :unprocessable_content
         return
       end
 
@@ -106,7 +106,7 @@ class NodesController < ApplicationController
       if @node.save
         render json: @node
       else
-        render json: @node.errors, status: :unprocessable_entity
+        render json: @node.errors, status: :unprocessable_content
       end
     end
   end
@@ -123,7 +123,7 @@ class NodesController < ApplicationController
       if @node.save
         render json: NodeSerializer.new(@node).attributes.merge(appended: @node.content != before)
       else
-        render json: @node.errors, status: :unprocessable_entity
+        render json: @node.errors, status: :unprocessable_content
       end
     end
   end
@@ -159,7 +159,7 @@ class NodesController < ApplicationController
     if ai_response
       @node.with_lock do
         if @node.version != base_version
-          render json: { error: "Node changed while merging", server_version: @node.version }, status: :unprocessable_entity
+          render json: { error: "Node changed while merging", server_version: @node.version }, status: :unprocessable_content
           return
         end
 
@@ -168,14 +168,14 @@ class NodesController < ApplicationController
         if @node.save
           render json: @node
         else
-          render json: @node.errors, status: :unprocessable_entity
+          render json: @node.errors, status: :unprocessable_content
         end
       end
     else
-      render json: { error: "Failed to get AI response" }, status: :unprocessable_entity
+      render json: { error: "Failed to get AI response" }, status: :unprocessable_content
     end
   rescue ZwikiAgent::Error => e
-    render json: { error: e.message }, status: :unprocessable_entity
+    render json: { error: e.message }, status: :unprocessable_content
   rescue Anthropic::Errors::APIStatusError => e
     Rails.logger.error("Magic append upstream error #{e.status} #{e.message}")
     render json: { error: "Upstream model error" }, status: :bad_gateway

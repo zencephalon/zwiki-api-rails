@@ -54,7 +54,7 @@ RSpec.describe "Agent", type: :request do
     it "requires a query" do
       post "/agent", params: { query: "  " }, headers: { 'Authorization' => full_access }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(JSON.parse(response.body)['error']).to match(/query is required/)
     end
 
@@ -79,7 +79,7 @@ RSpec.describe "Agent", type: :request do
 
       post "/agent", params: { query: "q" }, headers: { 'Authorization' => full_access }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(JSON.parse(response.body)['error']).to match(/ANTHROPIC_API_KEY/)
     end
 

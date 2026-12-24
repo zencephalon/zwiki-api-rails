@@ -35,11 +35,11 @@ class Rack::Attack
   end
 
   # Send the following response to throttled clients
-  self.throttled_response = ->(env) {
-    retry_after = (env['rack.attack.match_data'] || {})[:period]
+  self.throttled_responder = ->(req) {
+    retry_after = (req.env['rack.attack.match_data'] || {})[:period]
     [
       429,
-      {'Content-Type' => 'application/json', 'Retry-After' => retry_after.to_s},
+      {'content-type' => 'application/json', 'retry-after' => retry_after.to_s},
       [{error: "Throttle limit reached. Retry later."}.to_json]
     ]
   }

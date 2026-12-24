@@ -12,7 +12,7 @@ class PublicController < ApplicationController
     node = @current_user.nodes.find_by(slug: public_params[:slug])
 
     if !node or node.is_private
-      render json: { error: "entity is private" }, status: :unprocessable_entity
+      render json: { error: "entity is private" }, status: :unprocessable_content
       return
     end
  
@@ -23,7 +23,7 @@ class PublicController < ApplicationController
     node = @current_user.public_root
 
     if !node || node.is_private
-      render json: { error: "entity is private" }, status: :unprocessable_entity
+      render json: { error: "entity is private" }, status: :unprocessable_content
       return
     end
 

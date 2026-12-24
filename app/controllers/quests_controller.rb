@@ -14,7 +14,7 @@ class QuestsController < ApplicationController
   #   if @quest.save
   #     render json: @quest, status: :created, location: @quest
   #   else
-  #     render json: @quest.errors, status: :unprocessable_entity
+  #     render json: @quest.errors, status: :unprocessable_content
   #   end
   # end
 
@@ -22,13 +22,13 @@ class QuestsController < ApplicationController
   def update
     @quest.with_lock do
       if @quest.version >= params[:version].to_i
-        render json: { server_version: @quest.version, client_version: params[:version] }, status: :unprocessable_entity
+        render json: { server_version: @quest.version, client_version: params[:version] }, status: :unprocessable_content
         return
       end
       if @quest.update(blob: params[:blob], version: params[:version].to_i)
         render json: @quest
       else
-        render json: @quest.errors, status: :unprocessable_entity
+        render json: @quest.errors, status: :unprocessable_content
       end
     end
   end

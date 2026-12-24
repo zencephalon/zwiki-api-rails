@@ -21,7 +21,7 @@ class QuestlogsController < ApplicationController
     if @questlog.save
       render json: @questlog, status: :created, location: @questlog
     else
-      render json: @questlog.errors, status: :unprocessable_entity
+      render json: @questlog.errors, status: :unprocessable_content
     end
   end
 
@@ -30,7 +30,7 @@ class QuestlogsController < ApplicationController
     if @questlog.update(questlog_params)
       render json: @questlog
     else
-      render json: @questlog.errors, status: :unprocessable_entity
+      render json: @questlog.errors, status: :unprocessable_content
     end
   end
 

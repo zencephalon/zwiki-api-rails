@@ -29,7 +29,7 @@ class TokensController < ApplicationController
     end
 
     if token == @current_token
-      render json: { error: 'Cannot revoke the token currently in use' }, status: :unprocessable_entity
+      render json: { error: 'Cannot revoke the token currently in use' }, status: :unprocessable_content
       return
     end
 

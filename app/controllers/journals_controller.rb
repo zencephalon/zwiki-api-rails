@@ -6,7 +6,7 @@ class JournalsController < ApplicationController
   def append
     text = params[:text].to_s.strip
     if text.empty?
-      render json: { error: 'text is required' }, status: :unprocessable_entity
+      render json: { error: 'text is required' }, status: :unprocessable_content
       return
     end
 

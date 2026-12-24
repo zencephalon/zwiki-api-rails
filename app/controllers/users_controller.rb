@@ -11,7 +11,7 @@ class UsersController < ApplicationController
     if @current_user.update(user_params)
       render json: @current_user
     else
-      render json: @current_user.errors, status: :unprocessable_entity
+      render json: @current_user.errors, status: :unprocessable_content
     end
   end
 

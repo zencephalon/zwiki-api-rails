@@ -11,7 +11,7 @@ gem 'pg'
 gem 'pg_search'
 gem 'logger', '~> 1.5.3'
 # Use Puma as the app server
-gem 'puma', '6.4.0'
+gem 'puma', '~> 8.2'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 # gem 'jbuilder', '~> 2.5'
 # Use Redis adapter to run Action Cable in production
