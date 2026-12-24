@@ -10,8 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_11_22_113000) do
-
+ActiveRecord::Schema[7.0].define(version: 2026_11_22_113000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -19,10 +18,10 @@ ActiveRecord::Schema.define(version: 2026_11_22_113000) do
     t.bigint "user_id", null: false
     t.string "token", null: false
     t.string "token_type", null: false
-    t.datetime "expires_at"
-    t.datetime "last_used_at"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "expires_at", precision: nil
+    t.datetime "last_used_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "label"
     t.index ["token"], name: "index_api_tokens_on_token", unique: true
     t.index ["user_id"], name: "index_api_tokens_on_user_id"
@@ -31,13 +30,13 @@ ActiveRecord::Schema.define(version: 2026_11_22_113000) do
   create_table "nodes", id: :serial, force: :cascade do |t|
     t.string "name"
     t.string "content"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.integer "version", default: 0
     t.string "short_id"
     t.integer "user_id"
     t.boolean "is_private", default: true
-    t.datetime "journal_date"
+    t.datetime "journal_date", precision: nil
     t.string "slug"
     t.index ["short_id"], name: "index_nodes_on_short_id"
     t.index ["slug"], name: "index_nodes_on_slug"
@@ -49,16 +48,16 @@ ActiveRecord::Schema.define(version: 2026_11_22_113000) do
     t.bigint "user_id"
     t.string "description"
     t.boolean "private"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_questlogs_on_user_id"
   end
 
   create_table "quests", force: :cascade do |t|
     t.bigint "user_id"
     t.json "blob"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "version", default: 0
     t.index ["user_id"], name: "index_quests_on_user_id"
   end
@@ -70,7 +69,7 @@ ActiveRecord::Schema.define(version: 2026_11_22_113000) do
     t.string "tagger_type"
     t.integer "tagger_id"
     t.string "context", limit: 128
-    t.datetime "created_at"
+    t.datetime "created_at", precision: nil
     t.string "tenant", limit: 128
     t.index ["context"], name: "index_taggings_on_context"
     t.index ["tag_id", "taggable_id", "taggable_type", "context", "tagger_id", "tagger_type"], name: "taggings_idx", unique: true
@@ -86,8 +85,8 @@ ActiveRecord::Schema.define(version: 2026_11_22_113000) do
 
   create_table "tags", id: :serial, force: :cascade do |t|
     t.string "name"
-    t.datetime "created_at"
-    t.datetime "updated_at"
+    t.datetime "created_at", precision: nil
+    t.datetime "updated_at", precision: nil
     t.integer "taggings_count", default: 0
     t.index ["name"], name: "index_tags_on_name", unique: true
   end
@@ -95,8 +94,8 @@ ActiveRecord::Schema.define(version: 2026_11_22_113000) do
   create_table "users", id: :serial, force: :cascade do |t|
     t.string "name"
     t.string "email"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "api_key"
     t.string "password_digest"
     t.string "root_id"
