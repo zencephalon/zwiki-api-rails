@@ -5,11 +5,10 @@ ruby '3.3.11'
 
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.1.6'
+gem 'rails', '~> 7.2.4'
 # Use sqlite3 as the database for Active Record
 gem 'pg'
 gem 'pg_search'
-gem 'irb', '~> 1.3.7'
 gem 'logger', '~> 1.5.3'
 # Use Puma as the app server
 gem 'puma', '6.4.0'
