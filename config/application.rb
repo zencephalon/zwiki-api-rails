@@ -21,7 +21,7 @@ Bundler.require(*Rails.groups)
 
 module ZwikiApi
   class Application < Rails::Application
-    config.load_defaults 7.0
+    config.load_defaults 7.1
 
     # This app predates required belongs_to, and nodes.user_id is nullable, so
     # existing rows without an owner must stay saveable.

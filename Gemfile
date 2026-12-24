@@ -5,7 +5,7 @@ ruby '3.3.11'
 
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.0.10'
+gem 'rails', '~> 7.1.6'
 # Use sqlite3 as the database for Active Record
 gem 'pg'
 gem 'pg_search'
@@ -49,9 +49,9 @@ gem 'rest-client'
 gem 'whenever'
 gem 'json'
 gem 'chronic'
-gem 'anthropic', '~> 1.59', require: false
+gem 'anthropic', '~> 1.59'
 
-gem 'acts-as-taggable-on', '~> 10.0'
+gem 'acts-as-taggable-on', '~> 12.0'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
