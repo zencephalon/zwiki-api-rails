@@ -5,7 +5,7 @@ ruby '3.3.11'
 
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.2.4'
+gem 'rails', '~> 8.0.5'
 # Use sqlite3 as the database for Active Record
 gem 'pg'
 gem 'pg_search'
