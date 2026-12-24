@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a Rails 6.1 API for Zwiki, a personal knowledge management system. The API serves a wiki-like application where users create interconnected nodes (pages) with markdown content and can search, link, and manage their knowledge base.
+This is a Rails 8.1 API (Ruby 3.3) for Zwiki, a personal knowledge management system. The API serves a wiki-like application where users create interconnected nodes (pages) with markdown content and can search, link, and manage their knowledge base.
 
 ## Development Commands
 
@@ -91,6 +91,7 @@ Details in `docs/vault-sync.md`.
 - `GET /tokens`, `POST /tokens/read_only`, `POST /tokens/append_only`, `DELETE /tokens/:id` - Token management (supports optional `label`; `GET /tokens` returns masked `token_prefix`, full secret returned only on creation; `read_only` tokens cannot write nodes or use agent write tools; `append_only` tokens get 403 everywhere except `/journal/today`)
 - `GET|PATCH|DELETE /users/me` - Current user only
 - Authentication via `Authorization` header containing the **raw token, no `Bearer` prefix**
+- Percent-encode `short_id`s and search terms in URLs; Puma answers 400 to raw non-ASCII bytes
 
 ### External Integrations
 
@@ -102,6 +103,7 @@ Details in `docs/vault-sync.md`.
 
 ### Environment Variables
 
+- `SECRET_KEY_BASE`: Required in production; the app will not boot without it (development and test generate their own)
 - `ANTHROPIC_API_KEY`: Required for AI features (search summaries, magic append, `/agent`, `/capture`)
 - `REVALIDATION_TOKEN`: Optional; enables the zencephalon revalidation hook above
 - `CAPTURE_SECRET`, `CAPTURE_USER_ID`, `CAPTURE_TIME_ZONE`: Voice capture webhook auth and journal settings
