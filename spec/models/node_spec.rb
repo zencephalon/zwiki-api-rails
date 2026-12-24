@@ -41,6 +41,19 @@ RSpec.describe Node, type: :model do
     end
   end
 
+  describe '#set_short_id collision' do
+    it 'picks another short_id when the generated one is taken, so later nodes still save' do
+      taken = user.nodes.create!(content: "# Taken").short_id
+      allow(ShortId).to receive(:int_to_short_id).and_return(taken)
+
+      node = user.nodes.create!(content: "# Collides")
+      expect(node.reload.short_id).to be_present
+      expect(node.short_id).not_to eq(taken)
+
+      expect(user.nodes.create!(content: "# Next").reload.short_id).to be_present
+    end
+  end
+
   describe '#extract_name' do
     it 'reads only the first line so body headings do not hijack untitled nodes' do
       node = user.nodes.create!(content: "plain intro\n\n## Later Heading\nbody")

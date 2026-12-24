@@ -73,6 +73,9 @@ class Node < ApplicationRecord
       # case-insensitive tag lookup, so any node linked from such a short_id
       # fails to save. Fall back to a safe ASCII short_id in that case.
       candidate = generate_safe_short_id if PROBLEMATIC_SHORT_ID_CHARS.any? { |c| candidate.include?(c) }
+      # A taken short_id would fail validation here and leave this row with NULL,
+      # which then counts as "taken" for every node created after it.
+      candidate = generate_safe_short_id if Node.exists?(short_id: candidate)
       self.short_id = candidate
       self.save
     end
