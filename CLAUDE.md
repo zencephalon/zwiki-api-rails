@@ -17,6 +17,7 @@ rails db:migrate
 
 ### Testing
 ```bash
+RAILS_ENV=test rails db:create db:schema:load   # once; creates zwiki_api_test
 bundle exec rspec                    # Run all tests
 bundle exec rspec spec/models/       # Run model tests
 bundle exec rspec spec/requests/     # Run request tests

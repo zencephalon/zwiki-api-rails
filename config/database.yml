@@ -23,9 +23,13 @@ development:
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
 # Do not set this db to the same as development or production.
+#
+# Keep `database` explicit: without it libpq falls back to a database named
+# after the user, and the suite would load its schema over whatever is there.
 test:
   <<: *default
   host: localhost
+  database: zwiki_api_test
   username: zen
   password:
 
